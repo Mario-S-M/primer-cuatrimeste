@@ -1,0 +1,45 @@
+% ════════════════════════════════════════════════════════════
+%  RESULTADOS
+% ════════════════════════════════════════════════════════════
+\section{Resultados}
+\secslide{Resultados}
+
+\begin{frame}{Resultados}
+  \begin{columns}[T]
+    \column{0.52\textwidth}
+      \textbf{Hallazgos principales}
+      \begin{itemize}
+        \item Resultado 1: descripción del hallazgo.
+        \item Resultado 2: descripción del hallazgo.
+        \item Resultado 3: descripción del hallazgo.
+      \end{itemize}
+      \vspace{0.2cm}
+      \small
+      \renewcommand{\arraystretch}{1.2}
+      \begin{tabular}{lrr}
+        \toprule
+        \textbf{Métrica} & \textbf{Antes} & \textbf{Después} \\
+        \midrule
+        Métrica A & 45.2 & 78.6 \\
+        Métrica B & 12.1 & 31.4 \\
+        Métrica C & 0.82 & 0.95 \\
+        \bottomrule
+      \end{tabular}
+    \column{0.45\textwidth}
+      \begin{figure}
+        \centering
+        % Reemplaza con: \includegraphics[width=\textwidth]{grafica.png}
+        \begin{tikzpicture}[scale=0.9]
+          \fill[udemAzulCl, rounded corners=3pt] (0,0) rectangle (3.8,2.5);
+          \fill[udemAzul]  (0.3,0) rectangle (0.85,1.1);
+          \fill[udemVerde] (1.05,0) rectangle (1.60,1.9);
+          \fill[udemAzul]  (1.80,0) rectangle (2.35,0.7);
+          \fill[udemVerde] (2.55,0) rectangle (3.10,1.6);
+          \draw[udemGrisM] (0.1,0) -- (3.7,0);
+          \node[font=\tiny, text=udemGrisM] at (1.9,-0.2)
+            {Categorías};
+        \end{tikzpicture}
+        \caption{\small Comparativa de resultados.}
+      \end{figure}
+  \end{columns}
+\end{frame}

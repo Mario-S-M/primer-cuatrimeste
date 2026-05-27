@@ -1,0 +1,107 @@
+% ════════════════════════════════════════════════════════════
+%  RESULTADOS
+% ════════════════════════════════════════════════════════════
+\section{Resultados}
+\label{sec:resultados}
+
+Presentación objetiva de los hallazgos obtenidos, sin interpretación
+(esa va en la sección de Discusión). Los resultados se organizan
+según los objetivos específicos planteados.
+
+% ────────────────────────────────────────────────────────────
+\subsection{Resultados del objetivo específico 1}
+
+Descripción de los hallazgos correspondientes al primer objetivo.
+
+\begin{table}[H]
+  \caption{Descripción de la tabla y su fuente.}
+  \label{tab:resultados1}
+  \centering\small
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{
+      >{\bfseries}p{3.5cm}
+      >{\centering\arraybackslash}p{2.5cm}
+      >{\centering\arraybackslash}p{2.5cm}
+      >{\centering\arraybackslash}p{2.5cm}
+    }
+    \rowcolor{udemAzul}
+    \color{udemBlanco}Variable &
+    \color{udemBlanco}Medición 1 &
+    \color{udemBlanco}Medición 2 &
+    \color{udemBlanco}Variación (\%) \\
+    \rowcolor{udemGrisC} Variable A & 45.2 & 78.6 & +73.9 \\
+    \rowcolor{white}     Variable B & 12.1 & 31.4 & +159.5 \\
+    \rowcolor{udemGrisC} Variable C & 0.82 & 0.95 & +15.9 \\
+    \midrule
+    \rowcolor{udemAzulCl}\textbf{Promedio} & \textbf{19.4} & \textbf{36.9} & \textbf{+90.2} \\
+  \end{tabular}
+\end{table}
+
+Interpretación directa de la tabla~\ref{tab:resultados1}: descripción
+de los patrones o cifras más relevantes.
+
+% ────────────────────────────────────────────────────────────
+\subsection{Resultados del objetivo específico 2}
+
+Descripción de los hallazgos del segundo objetivo. Las figuras o
+gráficas se insertan con la etiqueta y se referencian en el texto.
+
+\begin{figure}[H]
+  \centering
+  % Reemplaza con: \includegraphics[width=0.7\textwidth]{grafica.png}
+  \begin{tikzpicture}[scale=1.1]
+    % Ejes
+    \draw[->, thick, color=udemGrisM] (0,0) -- (6.5,0)
+      node[right, font=\small] {Categorías};
+    \draw[->, thick, color=udemGrisM] (0,0) -- (0,4)
+      node[above, font=\small] {Valor};
+    % Barras
+    \foreach \x/\h/\c in {
+        0.5/1.8/udemAzul,
+        1.5/3.1/udemVerde,
+        2.5/2.4/udemAzul,
+        3.5/3.6/udemVerde,
+        4.5/1.2/udemAzul,
+        5.5/2.9/udemVerde
+      }{
+      \fill[\c!80] (\x,0) rectangle (\x+0.8,\h);
+    }
+    % Leyenda
+    \fill[udemAzul!80]  (0.2,4.3) rectangle (0.6,4.6);
+    \node[right, font=\tiny] at (0.65,4.45) {Serie A};
+    \fill[udemVerde!80] (1.4,4.3) rectangle (1.8,4.6);
+    \node[right, font=\tiny] at (1.85,4.45) {Serie B};
+  \end{tikzpicture}
+  \caption{Comparativa de [variable] entre [serie A] y [serie B].
+    Elaboración propia, \the\year.}
+  \label{fig:resultados2}
+\end{figure}
+
+Los resultados mostrados en la figura~\ref{fig:resultados2} evidencian
+que [descripción del patrón observado].
+
+% ────────────────────────────────────────────────────────────
+\subsection{Resultados del objetivo específico 3}
+
+Hallazgos del tercer objetivo. Si se generó código de salida
+o logs como evidencia:
+
+\begin{codebox}[Salida del sistema — Ejemplo]
+\begin{lstlisting}[style=udemcode]
+[INFO]  Procesando 1,234 registros...
+[OK]    Validación completada: 0 errores encontrados.
+[INFO]  Precisión del modelo: 94.7 %
+[INFO]  Tiempo de ejecución: 2.31 s
+[OK]    Archivo de resultados exportado: resultados_final.csv
+\end{lstlisting}
+\end{codebox}
+
+% ────────────────────────────────────────────────────────────
+\subsection{Resumen de resultados}
+
+\begin{concepto}[Hallazgo principal]
+  Enunciado del hallazgo más importante de la investigación, redactado
+  de forma clara y sustentado en los datos presentados en esta sección.
+\end{concepto}
+
+\clearpage

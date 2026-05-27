@@ -1,0 +1,28 @@
+% ============================================================
+%  SECCIONES — orden del documento
+%  Para agregar/quitar secciones, comenta/agrega \input aquí.
+% ============================================================
+
+% ── Páginas preliminares (numeración romana) ─────────────────
+\pagenumbering{roman}
+\setcounter{page}{1}
+\pagestyle{preliminar}
+
+\input{contenido/secciones/resumen}
+
+\tableofcontents
+\clearpage
+
+% ── Cuerpo del documento (numeración arábiga) ────────────────
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\pagestyle{fancy}
+
+\input{contenido/secciones/introduccion}
+\input{contenido/secciones/marco_teorico}
+\input{contenido/secciones/metodologia}
+\input{contenido/secciones/resultados}
+\input{contenido/secciones/discusion}
+\input{contenido/secciones/conclusiones}
+\input{contenido/secciones/referencias}
+\input{contenido/secciones/anexos}

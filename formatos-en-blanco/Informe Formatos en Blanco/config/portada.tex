@@ -1,0 +1,95 @@
+% ════════════════════════════════════════════════════════════
+%  PORTADA PERSONALIZADA UDEM
+%  Usa TikZ remember picture + overlay (requiere 2 compilaciones).
+%  current page.north west = esquina superior-izquierda de la hoja.
+% ════════════════════════════════════════════════════════════
+\newcommand{\hacerportada}{%
+  \begin{titlepage}
+  \thispagestyle{empty}
+  % ── Dibujo de la portada sobre la página completa ──────────
+  \begin{tikzpicture}[remember picture, overlay]
+    % Fondo gris claro
+    \fill[udemGrisC]
+      (current page.south west) rectangle (current page.north east);
+    % Columna azul izquierda (5.5 cm de ancho)
+    \fill[udemAzul]
+      (current page.south west)
+      rectangle
+      ([xshift=5.5cm]current page.north west);
+    % Línea verde separadora
+    \fill[udemVerde]
+      ([xshift=5.5cm]current page.south west)
+      rectangle
+      ([xshift=5.8cm]current page.north west);
+    % Pie rojo
+    \fill[udemRojo]
+      (current page.south west)
+      rectangle
+      ([yshift=0.5cm]current page.south east);
+    % ── Columna izquierda ────────────────────────────────────
+    % Logo
+    \node[anchor=north]
+      at ([xshift=2.75cm, yshift=-1.2cm]current page.north west)
+      {\includegraphics[width=4.2cm]{logo_udem.png}};
+    % Nombre del programa
+    \node[anchor=north, text=udemBlanco,
+          font=\small\bfseries, align=center, text width=5cm]
+      at ([xshift=2.75cm, yshift=-3.9cm]current page.north west)
+      {Maestr\'ia en Tecnolog\'ias\\de la Informaci\'on};
+    % Línea decorativa
+    \draw[udemVerde!55, line width=0.6pt]
+      ([xshift=0.4cm,  yshift=-4.65cm]current page.north west)
+      -- ([xshift=5.1cm, yshift=-4.65cm]current page.north west);
+    % Universidad
+    \node[anchor=north, text=udemBlanco!75, font=\tiny]
+      at ([xshift=2.75cm, yshift=-4.8cm]current page.north west)
+      {Universidad de Morelia};
+    % ── Columna derecha ──────────────────────────────────────
+    % Tipo de documento
+    \node[anchor=north west, text=udemRojo,
+          font=\small\bfseries\scshape]
+      at ([xshift=6.2cm, yshift=-1.2cm]current page.north west)
+      {\tipoDocumento};
+    % Título
+    \node[anchor=north west, text=udemAzul,
+          font=\LARGE\bfseries, text width=11.5cm, align=left]
+      at ([xshift=6.2cm, yshift=-2.2cm]current page.north west)
+      {\titulo};
+    % Subtítulo
+    \node[anchor=north west, text=udemAzulM,
+          font=\normalsize\itshape, text width=11.5cm, align=left]
+      at ([xshift=6.2cm, yshift=-4.4cm]current page.north west)
+      {\subtitulo};
+    % Línea verde decorativa
+    \draw[udemVerde, line width=2pt]
+      ([xshift= 6.2cm, yshift=-5.3cm]current page.north west)
+      -- ([xshift=17.8cm, yshift=-5.3cm]current page.north west);
+    % Alumno
+    \node[anchor=north west, text=udemAzul,
+          font=\normalsize\bfseries]
+      at ([xshift=6.2cm, yshift=-5.6cm]current page.north west)
+      {Ing.\ Mario Eduardo S\'anchez Mej\'ia};
+    % Matrícula
+    \node[anchor=north west, text=udemGrisM, font=\small]
+      at ([xshift=6.2cm, yshift=-6.3cm]current page.north west)
+      {Matr\'icula:~\matricula};
+    % Docente
+    \node[anchor=north west, text=udemGrisM,
+          font=\small, text width=11cm]
+      at ([xshift=6.2cm, yshift=-7.0cm]current page.north west)
+      {\textbf{Docente:}~\docente};
+    % Materia
+    \node[anchor=north west, text=udemGrisM,
+          font=\small, text width=11cm]
+      at ([xshift=6.2cm, yshift=-7.7cm]current page.north west)
+      {\textbf{Materia:}~\materia};
+    % Fecha (anclada desde el pie)
+    \node[anchor=south west, text=udemGrisM, font=\small]
+      at ([xshift=6.2cm, yshift=0.8cm]current page.south west)
+      {\fechaDoc};
+  \end{tikzpicture}%
+  % ── Contenido invisible que fuerza el shipout de esta página ─
+  % \vspace* no se descarta al inicio de página, garantiza el page break
+  \vspace*{\fill}
+  \end{titlepage}%
+}

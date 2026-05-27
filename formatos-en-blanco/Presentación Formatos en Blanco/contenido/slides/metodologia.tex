@@ -1,0 +1,66 @@
+% ════════════════════════════════════════════════════════════
+%  METODOLOGÍA
+% ════════════════════════════════════════════════════════════
+\section{Metodología}
+\secslide{Metodología}
+
+% ── Bloque de código ─────────────────────────────────────────
+\begin{frame}[fragile]{Metodología · Bloque de Código}
+  \begin{codebox}[Python — Consulta parametrizada]
+\begin{lstlisting}[style=udemcode, language=Python]
+import psycopg2
+
+conn = psycopg2.connect(
+    host="localhost", database="mi_bd",
+    user="mario",    password="****"
+)
+
+cursor = conn.cursor()
+cursor.execute(
+    "SELECT nombre, edad FROM usuarios WHERE activo = %s",
+    (True,)          # consulta parametrizada (evita SQL injection)
+)
+for nombre, edad in cursor.fetchall():
+    print(f"  {nombre} — {edad} años")
+
+conn.close()
+\end{lstlisting}
+  \end{codebox}
+  \vspace{0.1cm}
+  {\footnotesize\color{udemGrisM}
+   El lenguaje puede cambiarse con \texttt{language=SQL}, \texttt{Java}, \texttt{JavaScript}, etc.}
+\end{frame}
+
+\begin{frame}{Metodología · Fases del Proceso}
+  \begin{columns}[T]
+    \column{0.5\textwidth}
+      \textbf{Fase 1 — Recolección}
+      \begin{itemize}
+        \item Paso 1: descripción breve.
+        \item Paso 2: descripción breve.
+        \item Paso 3: descripción breve.
+      \end{itemize}
+      \vspace{0.2cm}
+      \textbf{Fase 2 — Procesamiento}
+      \begin{itemize}
+        \item Herramientas utilizadas.
+        \item Criterios de selección.
+      \end{itemize}
+    \column{0.47\textwidth}
+      \begin{block}{Criterios de inclusión}
+        \scriptsize
+        \begin{itemize}
+          \item Criterio 1
+          \item Criterio 2
+          \item Criterio 3
+        \end{itemize}
+      \end{block}
+      \begin{alertblock}{Criterios de exclusión}
+        \scriptsize
+        \begin{itemize}
+          \item Criterio A
+          \item Criterio B
+        \end{itemize}
+      \end{alertblock}
+  \end{columns}
+\end{frame}

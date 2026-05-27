@@ -1,0 +1,35 @@
+% ============================================================
+%  MACHOTE — Presentación Beamer · UDEM
+%  Ing. Mario Eduardo Sánchez Mejía · MTI · UDEM
+%
+%  ESTRUCTURA DEL PROYECTO:
+%    config/paquetes.tex     ← paquetes LaTeX
+%    config/colores.tex      ← paleta de colores UDEM
+%    config/tema.tex         ← tema, fuentes, listas y TOC
+%    config/plantillas.tex   ← headline, frametitle, footline, portada
+%    config/macros.tex       ← \secslide, \proscontras, citabox, codebox
+%    contenido/metadatos.tex ← título, docente, materia, fecha  ← EDITAR
+%    contenido/diapositivas.tex ← frames de la presentación     ← EDITAR
+%
+%  COMPILAR:  pdflatex machote_presentacion.tex
+% ============================================================
+
+\documentclass[aspectratio=169, 12pt]{beamer}
+
+% ── Configuración ────────────────────────────────────────────
+\input{config/paquetes}
+\input{config/colores}
+\input{config/tema}
+\input{config/plantillas}
+\input{config/macros}
+
+% ── Metadatos ← edita esto en cada presentación ──────────────
+\input{contenido/metadatos}
+
+% ============================================================
+\begin{document}
+% ============================================================
+
+\input{contenido/diapositivas}
+
+\end{document}

@@ -1,0 +1,94 @@
+% ════════════════════════════════════════════════════════════
+%  MACROS DE UTILIDAD
+% ════════════════════════════════════════════════════════════
+
+% ── Separador de sección ─────────────────────────────────────
+\newcommand{\secslide}[1]{%
+  \begingroup
+  \setbeamertemplate{background}{%
+    \begin{tikzpicture}
+      \useasboundingbox (0,0) rectangle (\paperwidth,\paperheight);
+      \fill[udemAzul]  (0,0) rectangle (\paperwidth,\paperheight);
+      \fill[udemVerde] (0,\paperheight-0.63cm)
+                        rectangle (\paperwidth,\paperheight-0.58cm);
+      \fill[udemRojo]  (0,0) rectangle (\paperwidth,0.38cm);
+      \node[text=udemBlanco, font=\tiny, anchor=west]
+        at (0.4cm, 0.18cm)
+        {Ing.\ Mario Eduardo S\'anchez Mej\'ia~$\cdot$~MTI~$\cdot$~UDEM};
+      \node[anchor=east]
+        at (\paperwidth-0.35cm, \paperheight-0.32cm)
+        {\includegraphics[height=0.42cm]{logo_udem.png}};
+    \end{tikzpicture}%
+  }%
+  \begin{frame}[plain, noframenumbering]
+    \vfill
+    \centering
+    {\color{udemVerde!80}\Large\bfseries\scshape\thesection.}\\[6pt]%
+    {\color{udemBlanco}\Huge\bfseries #1}%
+    \vfill
+  \end{frame}%
+  \endgroup
+}
+
+% ── Pros y contras ───────────────────────────────────────────
+\newcommand{\proscontras}[2]{%
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+      \begin{exampleblock}{\small Ventajas}
+        \begin{itemize}#1\end{itemize}
+      \end{exampleblock}
+    \column{0.48\textwidth}
+      \begin{alertblock}{\small Desventajas}
+        \begin{itemize}#2\end{itemize}
+      \end{alertblock}
+  \end{columns}%
+}
+
+% ── Cita destacada ───────────────────────────────────────────
+\newtcolorbox{citabox}{
+  enhanced,
+  colback=udemAzulCl,
+  colframe=udemAzul,
+  arc=0pt,
+  boxrule=0pt,
+  leftrule=5pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt,
+  fontupper=\itshape\normalsize\color{udemAzul},
+}
+
+% ── Bloque de código ─────────────────────────────────────────
+\lstdefinestyle{udemcode}{
+  backgroundcolor=\color{codebg},
+  basicstyle=\ttfamily\footnotesize\color{udemBlanco},
+  keywordstyle=\color{codeblue}\bfseries,
+  stringstyle=\color{codeyellow},
+  commentstyle=\color{codegreen}\itshape,
+  numberstyle=\tiny\color{udemGrisM},
+  numbers=left,
+  numbersep=8pt,
+  tabsize=2,
+  showstringspaces=false,
+  breaklines=true,
+  frame=none,
+  xleftmargin=10pt,
+  xrightmargin=4pt,
+  aboveskip=0pt,
+  belowskip=0pt,
+}
+
+\newtcolorbox{codebox}[1][Código]{
+  enhanced,
+  colback=codebg,
+  colframe=udemVerde,
+  coltitle=udemBlanco,
+  fonttitle=\small\bfseries\ttfamily,
+  title={#1},
+  arc=4pt,
+  boxrule=1pt,
+  left=2pt, right=2pt, top=1pt, bottom=2pt,
+  attach boxed title to top left={yshift=-2mm, xshift=4mm},
+  boxed title style={
+    colback=udemVerde, arc=3pt, boxrule=0pt,
+    left=4pt, right=4pt, top=2pt, bottom=2pt,
+  },
+}

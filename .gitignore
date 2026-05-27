@@ -1,0 +1,26 @@
+# ── macOS ──────────────────────────────────────────────────
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# ── Otras carpetas del cuatrimestre (se manejan en otras ramas) ──
+Bases de Datos/
+
+# ── Archivos compilados de LaTeX ────────────────────────────
+*.pdf
+*.synctex.gz
+*.aux
+*.log
+*.toc
+*.out
+*.fls
+*.fdb_latexmk
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.lof
+*.lot
+*.nav
+*.snm
+*.vrb

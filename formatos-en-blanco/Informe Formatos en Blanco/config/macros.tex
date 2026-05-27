@@ -1,0 +1,99 @@
+% ════════════════════════════════════════════════════════════
+%  MACROS Y ENTORNOS DE UTILIDAD
+% ════════════════════════════════════════════════════════════
+
+% ── Definición formal ────────────────────────────────────────
+\newtcolorbox{definicion}[1][]{
+  enhanced, breakable,
+  colback=udemAzulCl, colframe=udemAzul,
+  arc=0pt, boxrule=0pt, leftrule=4pt,
+  left=8pt, right=8pt, top=8pt, bottom=8pt,
+  fonttitle=\small\bfseries\color{udemBlanco},
+  colbacktitle=udemAzul,
+  title={Definici\'on\ifstrempty{#1}{}{ — #1}},
+  attach boxed title to top left={yshift=-2mm, xshift=6mm},
+  boxed title style={arc=3pt, boxrule=0pt,
+    left=5pt, right=5pt, top=2pt, bottom=2pt},
+}
+
+% ── Concepto clave / Teorema ─────────────────────────────────
+\newtcolorbox{concepto}[1][]{
+  enhanced, breakable,
+  colback=udemVerdeCl, colframe=udemVerde,
+  arc=0pt, boxrule=0pt, leftrule=4pt,
+  left=8pt, right=8pt, top=8pt, bottom=8pt,
+  fonttitle=\small\bfseries\color{udemBlanco},
+  colbacktitle=udemVerde,
+  title={Concepto clave\ifstrempty{#1}{}{ — #1}},
+  attach boxed title to top left={yshift=-2mm, xshift=6mm},
+  boxed title style={arc=3pt, boxrule=0pt,
+    left=5pt, right=5pt, top=2pt, bottom=2pt},
+}
+
+% ── Nota importante / advertencia ────────────────────────────
+\newtcolorbox{notaimportante}[1][Nota importante]{
+  enhanced, breakable,
+  colback=white, colframe=udemRojo,
+  arc=3pt, boxrule=1pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt,
+  fonttitle=\small\bfseries\color{udemRojo},
+  title={#1},
+}
+
+% ── Cita textual destacada ───────────────────────────────────
+\newtcolorbox{citabox}{
+  enhanced, breakable,
+  colback=udemAzulCl, colframe=udemAzul,
+  arc=0pt, boxrule=0pt, leftrule=5pt,
+  left=10pt, right=8pt, top=6pt, bottom=6pt,
+  fontupper=\itshape\normalsize\color{udemAzul},
+}
+
+% ── Bloque de código ─────────────────────────────────────────
+\lstdefinestyle{udemcode}{
+  backgroundcolor  = \color{codebg},
+  basicstyle       = \ttfamily\small\color{udemBlanco},
+  keywordstyle     = \color{codeblue}\bfseries,
+  stringstyle      = \color{codeyellow},
+  commentstyle     = \color{codegreen}\itshape,
+  numberstyle      = \tiny\color{udemGrisM},
+  numbers          = left,
+  numbersep        = 10pt,
+  tabsize          = 2,
+  showstringspaces = false,
+  breaklines       = true,
+  frame            = none,
+  xleftmargin      = 14pt,
+  xrightmargin     = 4pt,
+  aboveskip        = 0pt,
+  belowskip        = 0pt,
+}
+
+\newtcolorbox{codebox}[1][Código]{
+  enhanced, breakable,
+  colback=codebg, colframe=udemVerde,
+  coltitle=udemBlanco,
+  fonttitle=\small\bfseries\ttfamily,
+  title={#1},
+  arc=4pt, boxrule=1pt,
+  left=2pt, right=2pt, top=2pt, bottom=2pt,
+  attach boxed title to top left={yshift=-2mm, xshift=6mm},
+  boxed title style={
+    colback=udemVerde, arc=3pt, boxrule=0pt,
+    left=5pt, right=5pt, top=2pt, bottom=2pt,
+  },
+}
+
+% ── Separador visual entre subtemas ──────────────────────────
+\newcommand{\separador}{%
+  \vspace{4pt}%
+  {\color{udemVerde!50}\rule{\linewidth}{0.6pt}}%
+  \vspace{4pt}%
+}
+
+% ── Referencia APA inline ────────────────────────────────────
+% Uso: \citeapa{Apellido, Año, p. X}
+\newcommand{\citeapa}[1]{(#1)}
+
+% ── Nota al pie con estilo ───────────────────────────────────
+\newcommand{\notapie}[1]{\footnote{\color{udemGrisM}\small #1}}

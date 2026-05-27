@@ -1,0 +1,25 @@
+% ════════════════════════════════════════════════════════════
+%  CIERRE
+% ════════════════════════════════════════════════════════════
+\begingroup
+\setbeamertemplate{background}{%
+  \begin{tikzpicture}
+    \useasboundingbox (0,0) rectangle (\paperwidth,\paperheight);
+    \fill[udemAzul]  (0,0) rectangle (\paperwidth,\paperheight);
+    \fill[udemVerde] (0,\paperheight-0.63cm)
+                      rectangle (\paperwidth,\paperheight-0.58cm);
+    \fill[udemRojo]  (0,0) rectangle (\paperwidth,0.38cm);
+    \node[text=udemBlanco, font=\tiny, anchor=west]
+      at (0.4cm, 0.18cm)
+      {Ing.\ Mario Eduardo S\'anchez Mej\'ia~$\cdot$~MTI~$\cdot$~UDEM};
+  \end{tikzpicture}%
+}%
+\begin{frame}[plain, noframenumbering, c]
+  \centering
+  \includegraphics[height=1.9cm]{logo_udem.png}\\[0.5cm]
+  {\color{udemBlanco}\LARGE\bfseries ¡Gracias por su atención!}\\[0.4cm]
+  {\color{udemVerde}\normalsize\itshape Ing.\ Mario Eduardo S\'anchez Mej\'ia}\\[0.3cm]
+  {\color{udemGrisM}\small
+    Maestr\'ia en Tecnolog\'ias de la Informaci\'on~$\cdot$~Universidad de Morelia}
+\end{frame}%
+\endgroup

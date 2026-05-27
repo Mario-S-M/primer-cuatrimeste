@@ -1,0 +1,150 @@
+% ════════════════════════════════════════════════════════════
+%  ANEXOS
+% ════════════════════════════════════════════════════════════
+\begin{appendices}
+
+% Configuración visual para títulos de anexo
+\renewcommand{\thesection}{\Alph{section}}
+\titleformat{\section}[block]
+  {\large\bfseries\color{udemAzul}}
+  {Anexo \thesection.\ }{0pt}{}[{\color{udemVerde}\titlerule[1.5pt]}]
+\setcounter{section}{0}
+
+% ────────────────────────────────────────────────────────────
+\section{Instrumento de recolección de datos}
+\label{anx:instrumento}
+
+Incluir aquí la versión completa del instrumento utilizado
+(encuesta, guía de entrevista, rúbrica, etc.).
+
+\begin{notaimportante}[Indicación]
+  Si el instrumento fue validado por expertos, incluir también
+  la tabla de valoración o el dictamen correspondiente.
+\end{notaimportante}
+
+% Ejemplo de tabla de instrumento
+\begin{table}[H]
+  \caption{Estructura del instrumento — Sección 1.}
+  \centering\small
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabularx}{\linewidth}{
+      >{\bfseries\centering\arraybackslash}p{1.2cm}
+      X
+      >{\centering\arraybackslash}p{3.5cm}
+    }
+    \rowcolor{udemAzul}
+    \color{udemBlanco}Ítem &
+    \color{udemBlanco}Enunciado &
+    \color{udemBlanco}Escala / Opciones \\
+    \rowcolor{udemGrisC} 1 & Descripción del ítem 1. & Likert 1--5 \\
+    \rowcolor{white}     2 & Descripción del ítem 2. & Sí / No \\
+    \rowcolor{udemGrisC} 3 & Descripción del ítem 3. & Respuesta abierta \\
+  \end{tabularx}
+\end{table}
+
+\clearpage
+
+% ────────────────────────────────────────────────────────────
+\section{Código fuente}
+\label{anx:codigo}
+
+Fragmentos de código relevantes que complementan la metodología
+o los resultados, pero que son demasiado extensos para incluirlos
+en el cuerpo del trabajo.
+
+\begin{codebox}[Script de análisis — Módulo principal]
+\begin{lstlisting}[style=udemcode, language=Python]
+# ──────────────────────────────────────────────
+#  Módulo: analisis_principal.py
+#  Descripción: procesamiento y análisis de datos
+# ──────────────────────────────────────────────
+import pandas as pd
+import numpy as np
+from sklearn.preprocessing import StandardScaler
+
+def cargar_datos(ruta: str) -> pd.DataFrame:
+    df = pd.read_csv(ruta, encoding="utf-8")
+    df.dropna(inplace=True)
+    return df[df["valor"] > 0]
+
+def normalizar(df: pd.DataFrame, columnas: list) -> pd.DataFrame:
+    scaler = StandardScaler()
+    df[columnas] = scaler.fit_transform(df[columnas])
+    return df
+
+if __name__ == "__main__":
+    datos  = cargar_datos("datos/dataset.csv")
+    datos  = normalizar(datos, ["var_a", "var_b", "var_c"])
+    resumen = datos.describe().round(3)
+    print(resumen)
+    resumen.to_csv("resultados/resumen_estadistico.csv")
+\end{lstlisting}
+\end{codebox}
+
+\clearpage
+
+% ────────────────────────────────────────────────────────────
+\section{Datos complementarios}
+\label{anx:datos}
+
+Tablas, gráficas o bases de datos adicionales que no se incluyeron
+en la sección de Resultados por razones de extensión o relevancia
+directa.
+
+\begin{table}[H]
+  \caption{Datos completos de [variable] por [categoría].}
+  \centering\small
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{
+      >{\bfseries}p{4cm}
+      >{\centering\arraybackslash}p{2.5cm}
+      >{\centering\arraybackslash}p{2.5cm}
+      >{\centering\arraybackslash}p{2.5cm}
+      >{\centering\arraybackslash}p{2.5cm}
+    }
+    \rowcolor{udemAzul}
+    \color{udemBlanco}Categoría &
+    \color{udemBlanco}N &
+    \color{udemBlanco}Media &
+    \color{udemBlanco}Desv.\ Est. &
+    \color{udemBlanco}Rango \\
+    \rowcolor{udemGrisC} Categoría A & 120 & 4.23 & 0.87 & 1--5 \\
+    \rowcolor{white}     Categoría B &  98 & 3.76 & 1.02 & 1--5 \\
+    \rowcolor{udemGrisC} Categoría C & 145 & 4.51 & 0.64 & 2--5 \\
+    \midrule
+    \rowcolor{udemAzulCl}\textbf{Total} & \textbf{363} &
+      \textbf{4.17} & \textbf{0.86} & \textbf{1--5} \\
+  \end{tabular}
+\end{table}
+
+\clearpage
+
+% ────────────────────────────────────────────────────────────
+\section{Carta de consentimiento informado}
+\label{anx:consentimiento}
+
+% Incluir solo si la investigación involucra participantes humanos.
+
+Incluir aquí el formato de consentimiento utilizado, con los campos
+de nombre, firma y fecha en blanco (tal como se presentó a los participantes).
+
+\begin{citabox}
+  ``Al firmar este documento, el participante declara haber leído y
+    comprendido los objetivos del estudio, la naturaleza voluntaria
+    de su participación y el tratamiento confidencial que se dará a
+    sus datos.''
+\end{citabox}
+
+\bigskip
+\noindent
+\begin{tabular}{p{6cm} p{1cm} p{6cm}}
+  \rule{6cm}{0.4pt} & & \rule{6cm}{0.4pt} \\
+  \footnotesize Nombre y firma del participante & &
+  \footnotesize Nombre y firma del investigador \\[1.5em]
+  \rule{6cm}{0.4pt} & & \rule{6cm}{0.4pt} \\
+  \footnotesize Fecha & & \footnotesize Institución \\
+\end{tabular}
+
+\clearpage
+
+\end{appendices}

@@ -1,0 +1,39 @@
+% ============================================================
+%  MACHOTE — Informe / Trabajo de Investigación · UDEM
+%  Ing. Mario Eduardo Sánchez Mejía · MTI · UDEM
+%
+%  ESTRUCTURA DEL PROYECTO:
+%    config/paquetes.tex      ← paquetes LaTeX
+%    config/colores.tex       ← paleta de colores UDEM
+%    config/tema.tex          ← tipografía, encabezados, secciones
+%    config/portada.tex       ← diseño de portada
+%    config/macros.tex        ← entornos: definicion, concepto, codebox, etc.
+%    contenido/metadatos.tex  ← título, docente, materia, fecha   ← EDITAR
+%    contenido/secciones.tex  ← orden e índice de secciones       ← EDITAR
+%    contenido/secciones/     ← una sección por archivo           ← EDITAR
+%
+%  COMPILAR (dos pasadas para TOC y referencias correctas):
+%    pdflatex machote_informe.tex
+%    pdflatex machote_informe.tex
+% ============================================================
+
+\documentclass[12pt, letterpaper]{article}
+
+% ── Configuración ────────────────────────────────────────────
+\input{config/paquetes}
+\input{config/colores}
+\input{config/tema}
+\input{config/portada}
+\input{config/macros}
+
+% ── Metadatos ← edita esto en cada trabajo ───────────────────
+\input{contenido/metadatos}
+
+% ============================================================
+\begin{document}
+% ============================================================
+
+\hacerportada
+\input{contenido/secciones}
+
+\end{document}

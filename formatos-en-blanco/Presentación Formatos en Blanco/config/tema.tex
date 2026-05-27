@@ -1,0 +1,45 @@
+% ── Tema base ────────────────────────────────────────────────
+\usetheme{default}
+\usecolortheme{default}
+\usefonttheme{professionalfonts}
+\setbeamertemplate{navigation symbols}{}
+
+% ── Colores generales ────────────────────────────────────────
+\setbeamercolor{background canvas}           {bg=white}
+\setbeamercolor{normal text}                 {fg=udemAzul}
+\setbeamercolor{alerted text}                {fg=udemRojo}
+\setbeamercolor{example text}                {fg=udemVerde}
+\setbeamercolor{structure}                   {fg=udemAzul}
+\setbeamercolor{frametitle}                  {fg=udemBlanco, bg=udemAzulM}
+\setbeamercolor{section in head/foot}        {fg=udemBlanco, bg=udemAzul}
+\setbeamercolor{section in head/foot shaded} {fg=udemBlanco!50, bg=udemAzul}
+\setbeamercolor{block title}                 {fg=udemBlanco, bg=udemAzul}
+\setbeamercolor{block body}                  {fg=udemAzul,   bg=udemGrisC}
+\setbeamercolor{block title alerted}         {fg=udemBlanco, bg=udemRojo}
+\setbeamercolor{block body alerted}          {fg=udemAzul,   bg=udemGrisC}
+\setbeamercolor{block title example}         {fg=udemBlanco, bg=udemVerde}
+\setbeamercolor{block body example}          {fg=udemAzul,   bg=udemVerdeCl}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+
+% ── Listas ───────────────────────────────────────────────────
+\setbeamertemplate{itemize item}   {\tikz\fill[udemVerde](0,0)circle(2.2pt);}
+\setbeamertemplate{itemize subitem}{\tikz\fill[udemRojo] (0,0)circle(1.6pt);}
+\setbeamerfont{itemize/enumerate body}   {size=\small}
+\setbeamerfont{itemize/enumerate subbody}{size=\footnotesize}
+
+% ── Fuentes ──────────────────────────────────────────────────
+\setbeamerfont{frametitle}{size=\large,  series=\bfseries}
+\setbeamerfont{title}     {size=\LARGE,  series=\bfseries}
+\setbeamerfont{subtitle}  {size=\normalsize, shape=\itshape}
+\setbeamerfont{author}    {size=\small}
+\setbeamerfont{institute} {size=\small}
+\setbeamerfont{date}      {size=\small}
+
+% ── TOC ──────────────────────────────────────────────────────
+\setbeamertemplate{section in toc}{%
+  \leavevmode
+  \hbox{%
+    \tikz\fill[udemVerde](0,0)circle(3pt);\hspace{6pt}%
+    {\color{udemAzul}\inserttocsection}%
+  }\par\vspace{2pt}%
+}

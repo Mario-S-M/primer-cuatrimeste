@@ -1,0 +1,155 @@
+% ════════════════════════════════════════════════════════════
+%  HEADLINE — barra de secciones
+% ════════════════════════════════════════════════════════════
+\setbeamertemplate{headline}{%
+  \leavevmode
+  \hbox{%
+    \begin{beamercolorbox}[wd=\paperwidth, ht=0.58cm, dp=0.12cm]
+        {section in head/foot}%
+      \insertsectionnavigationhorizontal{\paperwidth}%
+        {\hspace{0.4cm}}%
+        {\hfill\includegraphics[height=0.44cm]{logo_udem.png}\hspace{0.2cm}}%
+    \end{beamercolorbox}%
+  }%
+  \hbox{%
+    \begin{beamercolorbox}[wd=\paperwidth, ht=0.045cm, dp=0pt, bg=udemVerde]{}%
+    \end{beamercolorbox}%
+  }%
+}
+
+% ════════════════════════════════════════════════════════════
+%  FRAMETITLE
+% ════════════════════════════════════════════════════════════
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \hbox{%
+    \begin{beamercolorbox}[wd=\paperwidth, ht=0.85cm, dp=0.18cm, leftskip=0.5cm]
+        {frametitle}%
+      \vbox to 0.85cm{\vfil\usebeamerfont{frametitle}\insertframetitle\vfil}%
+    \end{beamercolorbox}%
+  }%
+  \nointerlineskip
+  \hbox{%
+    \begin{beamercolorbox}[wd=\paperwidth, ht=0.045cm, dp=0pt, bg=udemRojo]{}%
+    \end{beamercolorbox}%
+  }%
+}
+
+% ════════════════════════════════════════════════════════════
+%  FOOTLINE — progreso + autor + número + botones
+% ════════════════════════════════════════════════════════════
+\setbeamertemplate{footline}{%
+  \leavevmode
+  % Barra de progreso
+  \hbox{%
+    \begin{beamercolorbox}[wd=\paperwidth, ht=3pt, dp=0pt, bg=udemGrisM!35]{}%
+      \begin{tikzpicture}[x=\paperwidth, y=1cm]
+        \fill[udemVerde] (0,0) rectangle
+          (\insertframenumber/\inserttotalframenumber, 0.07);
+      \end{tikzpicture}%
+    \end{beamercolorbox}%
+  }%
+  % Fila inferior
+  \hbox{%
+    \begin{beamercolorbox}[wd=.60\paperwidth, ht=14pt, dp=5pt,
+                            leftskip=5pt, bg=udemAzul]{}%
+      {\tiny\color{udemBlanco}
+        Ing.\ Mario Eduardo S\'anchez Mej\'ia~$\cdot$~
+        Maestr\'ia en Tecnolog\'ias de la Informaci\'on~$\cdot$~UDEM}%
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.20\paperwidth, ht=14pt, dp=5pt,
+                            center, bg=udemAzul]{}%
+      {\footnotesize\bfseries\color{udemBlanco}
+        \insertframenumber\;/\;\inserttotalframenumber}%
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.20\paperwidth, ht=14pt, dp=5pt,
+                            right, rightskip=6pt, bg=udemAzul]{}%
+      \hyperlinkpreviousframe{%
+        \tikz[baseline=-0.55ex]{%
+          \fill[udemVerde, rounded corners=2pt]
+            (0,0) rectangle (0.38cm, 0.28cm);%
+          \node[text=white, font=\fontsize{6}{6}\selectfont\bfseries]
+            at (0.19cm, 0.14cm) {$\blacktriangleleft$};%
+        }%
+      }%
+      \hspace{4pt}%
+      \hyperlinknextframe{%
+        \tikz[baseline=-0.55ex]{%
+          \fill[udemVerde, rounded corners=2pt]
+            (0,0) rectangle (0.38cm, 0.28cm);%
+          \node[text=white, font=\fontsize{6}{6}\selectfont\bfseries]
+            at (0.19cm, 0.14cm) {$\blacktriangleright$};%
+        }%
+      }%
+    \end{beamercolorbox}%
+  }%
+}
+
+% ════════════════════════════════════════════════════════════
+%  PORTADA personalizada
+% ════════════════════════════════════════════════════════════
+\setbeamertemplate{title page}{%
+  \begin{tikzpicture}[remember picture, overlay]
+    % Fondo
+    \fill[udemGrisC]
+      (current page.south west) rectangle (current page.north east);
+    % Banda lateral azul
+    \fill[udemAzul]
+      (current page.south west)
+      rectangle ([xshift=5.2cm] current page.north west);
+    % Franja verde separadora
+    \fill[udemVerde]
+      ([xshift=5.2cm] current page.south west)
+      rectangle ([xshift=5.46cm] current page.north west);
+    % Franja roja inferior
+    \fill[udemRojo]
+      (current page.south west)
+      rectangle ([yshift=0.38cm] current page.south east);
+    % Logo
+    \node[anchor=north]
+      at ([xshift=2.6cm, yshift=-1.1cm] current page.north west)
+      {\includegraphics[width=4cm]{logo_udem.png}};
+    % Programa
+    \node[anchor=north, text=udemBlanco, font=\scriptsize\bfseries,
+          align=center, text width=4.5cm]
+      at ([xshift=2.6cm, yshift=-3.8cm] current page.north west)
+      {Maestr\'ia en Tecnolog\'ias\\de la Informaci\'on};
+    \draw[udemVerde!55, line width=0.6pt]
+      ([xshift=0.4cm, yshift=-4.55cm] current page.north west)
+      -- ([xshift=4.8cm, yshift=-4.55cm] current page.north west);
+    \node[anchor=north, text=udemBlanco!75, font=\tiny, align=center]
+      at ([xshift=2.6cm, yshift=-4.7cm] current page.north west)
+      {Universidad de Morelia};
+    % ── Área derecha ──
+    % Título
+    \node[anchor=north west, text width=10.8cm, align=left,
+          font=\LARGE\bfseries, text=udemAzul]
+      at ([xshift=5.85cm, yshift=-1.4cm] current page.north west)
+      {\inserttitle};
+    % Subtítulo
+    \node[anchor=north west, text width=10.8cm, align=left,
+          font=\normalsize\itshape, text=udemAzulM]
+      at ([xshift=5.85cm, yshift=-3.5cm] current page.north west)
+      {\insertsubtitle};
+    % Línea verde
+    \draw[udemVerde, line width=2pt]
+      ([xshift=5.85cm, yshift=-4.35cm] current page.north west)
+      -- ([xshift=15.8cm,  yshift=-4.35cm] current page.north west);
+    % Alumno (fijo)
+    \node[anchor=north west, text=udemAzul, font=\normalsize\bfseries]
+      at ([xshift=5.85cm, yshift=-4.65cm] current page.north west)
+      {Ing.\ Mario Eduardo S\'anchez Mej\'ia};
+    % Docente
+    \node[anchor=north west, text=udemGrisM, font=\small, text width=10cm]
+      at ([xshift=5.85cm, yshift=-5.35cm] current page.north west)
+      {\textbf{Docente:} \insertauthor};
+    % Materia
+    \node[anchor=north west, text=udemGrisM, font=\small, text width=10cm]
+      at ([xshift=5.85cm, yshift=-5.95cm] current page.north west)
+      {\textbf{Materia:} \insertinstitute};
+    % Fecha
+    \node[anchor=south west, text=udemGrisM, font=\small]
+      at ([xshift=5.85cm, yshift=0.65cm] current page.south west)
+      {\insertdate};
+  \end{tikzpicture}%
+}
